@@ -11,41 +11,22 @@ const calculateAverage = (min, max) => {
 // ===============================
 // Main WQI calculator
 // ===============================
+
 const calculateWQI = (station) => {
   if (!station) return 0;
 
   const params = [
-    calculateAverage(
-      station.dissolved_oxygen_min,
-      station.dissolved_oxygen_max
-    ),
-    calculateAverage(
-      station.ph_min,
-      station.ph_max
-    ),
-    calculateAverage(
-      station.bod_min,
-      station.bod_max
-    ),
-    calculateAverage(
-      station.nitrate_min,
-      station.nitrate_max
-    ),
-    calculateAverage(
-      station.fecal_coliform_min,
-      station.fecal_coliform_max
-    )
-  ]
-  // ✅ FIX: only remove nulls, NOT valid numbers
-  .filter(value => value !== null);
+    calculateAverage(station.dissolved_oxygen_min, station.dissolved_oxygen_max),
+    calculateAverage(station.ph_min, station.ph_max),
+    calculateAverage(station.bod_min, station.bod_max),
+    calculateAverage(station.nitrate_min, station.nitrate_max),
+    calculateAverage(station.fecal_coliform_min, station.fecal_coliform_max)
+  ].filter(value => value !== null && value !== undefined);
 
-  // ✅ FIX: allow partial data instead of returning null
   if (params.length === 0) return 0;
 
   const sum = params.reduce((a, b) => a + b, 0);
-  const wqi = Math.round(sum / params.length);
-
-  return wqi;
+  return Math.round(sum / params.length);
 };
 
 // ===============================

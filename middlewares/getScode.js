@@ -6,7 +6,8 @@ const checkS_code=(req,res,next)=>{
     return res.status(400).json({
       success: false,
       msg: 'invalid station code'
-    });
+    })
+    
   }
   req.s_code=s_code;// as you need to send it further
 

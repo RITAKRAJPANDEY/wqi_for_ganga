@@ -1,5 +1,5 @@
+
 const checkStation=(req,res,next)=>{
-    
   if (!req.station) {
     return res.status(404).json({
       success: false,

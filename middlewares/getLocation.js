@@ -9,6 +9,7 @@ const locationCheck=(req,res,next)=>{
           success: false,
           msg: 'invalid query'
         });
+       
       }
     
       normalizedLocation = location.toLowerCase();
