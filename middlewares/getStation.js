@@ -1,3 +1,8 @@
+/*  =====================================================
+    This middleware gets the station found by the repo
+    which is then attached to the attachStationCode and 
+     then throws error if the station is not found
+    =====================================================*/
 
 const checkStation=(req,res,next)=>{
   if (!req.station) {

@@ -1,3 +1,11 @@
+/*==============================================
+   This middleware gets the s_code using query
+   then if not found sends an error message 
+   otherwise ataches s_code to req so that it 
+   can be used by the findStationByCode repo
+   =============================================*/
+
+
 const checkS_code=(req,res,next)=>{
    const s_code = req.query.station_code || 
    req.params.station_code;
