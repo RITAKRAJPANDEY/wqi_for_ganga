@@ -8,7 +8,7 @@ const app = express();
 /*======================================
   import the required global middlewares 
   ======================================*/
-  
+
 const logger=require('./middlewares/logger.js');
 
 /*=======================

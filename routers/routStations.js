@@ -1,8 +1,6 @@
 const express=require('express');
 const router=express.Router();
-const wqiCalc = require('../middlewares/wqiCalc');
-const wqi_parameters=require('../services/wqi_parameters.js')
-const gangaData = require('../data/gangaData.json').stations;
+
 const checkStation = require('../middlewares/getStation.js');
 const checkS_code = require('../middlewares/getScode.js');
 const { allStateStation, getStationByStateOrLocation, stationParameters, fetchStationData } = require('../controllers/stationControllers.js');

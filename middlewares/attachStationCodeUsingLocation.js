@@ -1,6 +1,6 @@
 const {findByNormalizedLocation}=require('../repo/findLocation_repo');
-const attachStationCodeUsingLocation=(req,res,next)=>{
-     const station=attachStationCodeUsingLocation(req.normalizedLocation);
+const attachStationCodeUsingLocation= async (req,res,next)=>{
+     const station = await attachStationCodeUsingLocation(req.normalizedLocation);
      req.station=station;
     next();
 }
